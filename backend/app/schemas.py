@@ -29,3 +29,7 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 离线回看/签收场景需要记录操作值班员；普通模块不传时由服务端记为“值班员”。
+    operator: str | None = None
+    operator_id: str | None = None
+    note: str | None = None
